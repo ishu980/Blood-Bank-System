@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Blood Bank System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #f74c4c, #d32f2f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      width: 320px;
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #4a0c0c;
+      margin-bottom: 20px;
+    }
+
+    .menu-item {
+      margin: 20px 0;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.05);
+    }
+
+    .menu-item img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 10px;
+    }
+
+    .menu-item.red img {
+      background: #d32f2f;
+    }
+
+    .menu-text {
+      margin-top: 8px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #2f1a1a;
+    }
+
+    .logout-btn {
+      background: #fff;
+      color: #d32f2f;
+      border: 2px solid #fff;
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .logout-btn:hover {
+      background: #d32f2f;
+      color: #fff;
+    }
+
+    .bottom-bar {
+      width: 80px;
+      height: 3px;
+      background: #000;
+      border-radius: 5px;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Blood Bank Dashboard</h2>
+
+    <div class="menu-item" onclick="openRegistration()">
+      <img src="https://cdn-icons-png.flaticon.com/512/1049/1049333.png" alt="Registration">
+      <div class="menu-text">Registration</div>
+    </div>
+
+    <div class="menu-item red" onclick="openBloodbank()">
+      <img src="https://cdn-icons-png.flaticon.com/512/1161/1161492.png" alt="Search Bloodbank">
+      <div class="menu-text">Search Bloodbank</div>
+    </div>
+
+    <div class="menu-item" onclick="openDonorSearch()">
+      <img src="https://cdn-icons-png.flaticon.com/512/1047/1047743.png" alt="Search Donor">
+      <div class="menu-text">Search Donor</div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <div class="bottom-bar"></div>
+  </div>
+
+  <script>
+    function openRegistration() {
+      window.location.href = "register.html";
+    }
+
+    function openBloodbank() {
+      window.location.href = "bloodbank.html";
+    }
+
+    function openDonorSearch() {
+      // ✅ this will open your search.html page
+      window.location.href = "seach.html?view=donor";
+    }
+
+    function logout() {
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

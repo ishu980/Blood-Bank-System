@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration - Bansal Blood Bank</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #f74c4c, #d32f2f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 320px;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #fff;
+      padding: 8px;
+      margin-bottom: 15px;
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+      width: 100%;
+    }
+
+    input::placeholder {
+      color: #fff;
+      opacity: 0.8;
+    }
+
+    .gender-section {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 0.9em;
+      color: #fff;
+    }
+
+    .create-btn {
+      background: #eee;
+      color: #333;
+      border: none;
+      border-radius: 5px;
+      padding: 10px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .create-btn:hover {
+      background: #d32f2f;
+      color: #fff;
+    }
+
+    .bottom-bar {
+      width: 80px;
+      height: 3px;
+      background: #000;
+      border-radius: 5px;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration</h2>
+    <form onsubmit="createAccount(event)">
+      <input id="name" type="text" placeholder="Name" required>
+      <input id="username" type="text" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <input id="contact" type="text" placeholder="Contact Number" required>
+      <input id="city" type="text" placeholder="City" required>
+      <input id="blood" type="text" placeholder="Blood Group" required>
+
+      <div class="gender-section">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female" required> Female</label>
+      </div>
+
+      <label><input type="checkbox" id="donor"> Be a donor</label><br><br>
+
+      <button type="submit" class="create-btn">Create Account</button>
+    </form>
+    <div class="bottom-bar"></div>
+  </div>
+
+  <script>
+    function createAccount(e) {
+      e.preventDefault();
+
+      const user = {
+        name: document.getElementById("name").value.trim(),
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        blood: document.getElementById("blood").value.trim(),
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        donor: document.getElementById("donor").checked
+      };
+
+      localStorage.setItem("bloodbankUser", JSON.stringify(user));
+      alert("Account Created Successfully!");
+      window.location.href = "dashboard.html"; // 🔁 Redirect to dashboard
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Search</title>
+  <style>
+    :root {
+      --red-dark: #d32f2f;
+      --red-light: #f74c4c;
+      --white: #fff;
+      --gray-light: #eee;
+      --text-color: #333;
+      --red-bg: #E84F4F;
+      --card-bg: #f0f0f0;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-dark: rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      background-color: var(--red-bg);
+      padding-top: 50px;
+    }
+
+    .background-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .nav-toggle {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .nav-toggle a {
+      color: var(--gray-light);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-bottom: 2px solid transparent;
+      font-weight: bold;
+    }
+
+    .nav-toggle a.active {
+      border-bottom: 2px solid var(--white);
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 8px var(--shadow-light);
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+      position: relative;
+      border-bottom: 1px solid var(--text-color);
+    }
+
+    .select-group select,
+    .text-group input {
+      width: 100%;
+      padding: 8px 0;
+      font-size: 1em;
+      border: none;
+      background-color: transparent;
+      color: var(--text-color);
+      outline: none;
+    }
+
+    .search-btn {
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(to top, #c3c3c3, #dedede);
+      color: var(--text-color);
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 6px var(--shadow-dark);
+      transition: all 0.2s;
+    }
+
+    .search-btn:active {
+      box-shadow: 0 1px 2px var(--shadow-dark);
+      transform: translateY(2px);
+    }
+
+    .map-link {
+      text-align: center;
+      font-size: 0.9em;
+      color: var(--text-color);
+      margin-top: 15px;
+    }
+
+    .map-link a {
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .back-btn {
+      display: block;
+      margin: 20px auto;
+      background: #fff;
+      color: #d32f2f;
+      border: 2px solid #fff;
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #d32f2f;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-container">
+    <div class="nav-toggle">
+      <a href="#" id="toggle-locator">Blood Bank</a> | 
+      <a href="#" id="toggle-donor">Blood Donors</a>
+    </div>
+    
+    <div id="locator-view">
+      <h1>Blood Bank</h1>
+      <div class="card">
+        <div class="input-group select-group">
+          <select id="district">
+            <option value="" disabled selected>Select District</option>
+            <option>District A</option>
+            <option>District B</option>
+          </select>
+        </div>
+        <div class="input-group select-group">
+          <select id="taluka">
+            <option value="" disabled selected>Select Taluka</option>
+            <option>Taluka X</option>
+            <option>Taluka Y</option>
+          </select>
+        </div>
+        <div class="input-group select-group">
+          <select id="city-locator">
+            <option value="" disabled selected>Select City</option>
+            <option>City P</option>
+            <option>City Q</option>
+          </select>
+        </div>
+        <button id="search-bloodbank-btn" class="search-btn">Search Bloodbank</button>
+        <p class="map-link">
+          <a href="#" id="map-search-link">Click</a> here to search Bloodbank near to you on map
+        </p>
+      </div>
+    </div>
+
+    <div id="donor-view" class="hidden">
+      <h1>Blood Donors</h1>
+      <div class="card">
+        <form id="donor-search-form" onsubmit="searchDonors(event)">
+          <div class="input-group text-group">
+            <input type="text" id="blood-group" placeholder="Enter Blood Group" required />
+          </div>
+          <div class="input-group text-group">
+            <input type="text" id="district-donor" placeholder="Enter District Name" required />
+          </div>
+          <div class="input-group text-group">
+            <input type="text" id="taluka-donor" placeholder="Enter Taluka Name" />
+          </div>
+          <div class="input-group text-group">
+            <input type="text" id="city-donor" placeholder="Enter City Name" />
+          </div>
+          <button type="submit" class="search-btn">Search Donors</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ✅ Back Button -->
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">⬅ Back to Dashboard</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const locatorView = document.getElementById("locator-view");
+      const donorView = document.getElementById("donor-view");
+      const toggleLocator = document.getElementById("toggle-locator");
+      const toggleDonor = document.getElementById("toggle-donor");
+
+      function switchView(view) {
+        if (view === "locator") {
+          locatorView.classList.remove("hidden");
+          donorView.classList.add("hidden");
+          toggleLocator.classList.add("active");
+          toggleDonor.classList.remove("active");
+        } else {
+          locatorView.classList.add("hidden");
+          donorView.classList.remove("hidden");
+          toggleLocator.classList.remove("active");
+          toggleDonor.classList.add("active");
+        }
+      }
+
+      // ✅ Auto-open donor view when coming from dashboard
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "donor") {
+        switchView("donor");
+      } else {
+        switchView("locator");
+      }
+
+      toggleLocator.addEventListener("click", e => {
+        e.preventDefault();
+        switchView("locator");
+      });
+
+      toggleDonor.addEventListener("click", e => {
+        e.preventDefault();
+        switchView("donor");
+      });
+
+      document.getElementById("search-bloodbank-btn").addEventListener("click", () => {
+        alert("Searching Bloodbanks...");
+      });
+
+      window.searchDonors = e => {
+        e.preventDefault();
+        alert("Searching Donors...");
+      };
+    });
+  </script>
+</body>
+</html>

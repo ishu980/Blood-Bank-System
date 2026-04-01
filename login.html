@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Bansal Blood Bank</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #f74c4c, #d32f2f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 320px;
+      text-align: center;
+      background: transparent;
+      color: #fff;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 0.9em;
+      margin-bottom: 20px;
+      color: #2f1a1a;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 25px;
+      text-align: center;
+      outline: none;
+      background: #fff;
+      color: #333;
+    }
+
+    .forgot {
+      font-size: 0.8em;
+      color: #2f1a1a;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .login-btn, .register-btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 1em;
+      border-radius: 25px;
+      border: 2px solid #fff;
+      background-color: #fff;
+      color: #d32f2f;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .login-btn:hover, .register-btn:hover {
+      background-color: #d32f2f;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .register-text {
+      font-size: 0.9em;
+      margin-top: 15px;
+    }
+
+    .bottom-bar {
+      width: 80px;
+      height: 3px;
+      background: #000;
+      border-radius: 5px;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <p>Welcome to Maharashtra Blood Bank,<br>Already Registered User Login here.</p>
+
+    <input type="text" id="loginUsername" placeholder="Username" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <div class="forgot">Forgot Password?</div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <div class="register-text">Don’t have an Account?</div>
+    <button class="register-btn" onclick="register()">Register</button>
+
+    <div class="bottom-bar"></div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      const storedUser = JSON.parse(localStorage.getItem("bloodbankUser"));
+
+      if (!storedUser) {
+        alert("No user found. Please register first!");
+        return;
+      }
+
+      if (username === storedUser.username && password === storedUser.password) {
+        alert("Login successful!");
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid username or password!");
+      }
+    }
+
+    function register() {
+      window.location.href = "register.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Locator</title>
+    <style>
+        :root {
+            --red-bg: #E84F4F; /* The primary red background color */
+            --light-gray: #f0f0f0; /* Color for the card background */
+            --text-color: #333;
+            --dark-gray-button: #a0a0a0; /* Color for the search button background */
+        }
+
+        /* Basic Reset and overall layout */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--red-bg);
+        }
+
+        .background-container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--red-bg);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Aligns content to the top */
+            padding-top: 50px; /* Space from the top */
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 400px; /* Typical mobile width */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        /* The central white/gray card container */
+        .card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Input/Select Styling */
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+            border-bottom: 1px solid #ccc; /* Underline effect */
+        }
+
+        .input-group label {
+            display: none; /* Hide the label as text is inside the select */
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 0;
+            font-size: 1em;
+            border: none;
+            background-color: transparent; /* Make select background transparent */
+            -webkit-appearance: none; /* Remove default browser styling */
+            -moz-appearance: none;
+            appearance: none;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+        }
+
+        /* Custom dropdown arrow */
+        .input-group::after {
+            content: '⌵'; /* Custom arrow symbol */
+            font-size: 1.2em;
+            position: absolute;
+            right: 0;
+            top: 5px;
+            color: var(--text-color);
+            pointer-events: none; 
+        }
+
+        /* Search Button Styling */
+        #search-button {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: var(--dark-gray-button);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+            transition: background-color 0.3s;
+        }
+
+        #search-button:active {
+            background-color: #8a8a8a;
+            box-shadow: none;
+        }
+
+        /* Map Link Styling */
+        .map-link {
+            text-align: center;
+            font-size: 0.9em;
+            color: var(--text-color);
+            margin-top: 15px;
+        }
+
+        .map-link a {
+            color: #007BFF; /* Distinct blue */
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .map-link a:hover {
+            text-decoration: underline;
+        }
+
+        select option[disabled]:first-child {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="app-container">
+            <h1>Blood Bank</h1>
+            <div class="card">
+                <div class="input-group">
+                    <label for="district">Select District</label>
+                    <select id="district">
+                        <option value="" disabled selected>Select District</option>
+                        <option value="district1">District A</option>
+                        <option value="district2">District B</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="taluka">Select Taluka</label>
+                    <select id="taluka">
+                        <option value="" disabled selected>Select Taluka</option>
+                        <option value="taluka1">Taluka X</option>
+                        <option value="taluka2">Taluka Y</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="city">Select City</label>
+                    <select id="city">
+                        <option value="" disabled selected>Select City</option>
+                        <option value="city1">City P</option>
+                        <option value="city2">City Q</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="pin-code">Select Pin Code</label>
+                    <select id="pin-code">
+                        <option value="" disabled selected>Select Pin Code</option>
+                        <option value="pin1">123456</option>
+                        <option value="pin2">789012</option>
+                    </select>
+                </div>
+
+                <button id="search-button">Search Bloodbank</button>
+
+                <p class="map-link">
+                    <a href="#" id="map-search-link">Click</a> here to search Bloodbank near to you on map
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchButton = document.getElementById('search-button');
+            const mapLink = document.getElementById('map-search-link');
+
+            // Function for the main search button
+            searchButton.addEventListener('click', () => {
+                const district = document.getElementById('district').value;
+                const taluka = document.getElementById('taluka').value;
+                const city = document.getElementById('city').value;
+                const pinCode = document.getElementById('pin-code').value;
+
+                if (district || taluka || city || pinCode) {
+                    console.log("Searching for Blood Banks with the following criteria:");
+                    console.log(`District: ${district}`);
+                    console.log(`Taluka: ${taluka}`);
+                    console.log(`City: ${city}`);
+                    console.log(`Pin Code: ${pinCode}`);
+
+                    alert(`Searching for blood banks... (Check console for inputs)`);
+                } else {
+                    alert('Please select at least one filter before searching.');
+                }
+            });
+
+            // Function for the map link
+            mapLink.addEventListener('click', (event) => {
+                event.preventDefault(); 
+                console.log("Attempting to search Blood Banks near your current location on map...");
+                // In a real app, this would use Geolocation and open a maps service.
+                alert("Simulating map search using current location.");
+                // window.open("https://maps.google.com/search?q=blood+bank+near+me", '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bansal Blood Bank</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #f74c4c, #d32f2f);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .blood-drop {
+      width: 120px;
+      height: 160px;
+      margin: 0 auto 20px;
+      background: radial-gradient(circle at 40% 30%, #ff8a80, #c62828);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .blood-drop::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-45deg);
+      width: 60px;
+      height: 80px;
+      background: inherit;
+      border-radius: 50% 50% 0 0;
+    }
+
+    h1 {
+      font-size: 1.3em;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #4a0c0c;
+    }
+
+    p {
+      font-size: 0.9em;
+      color: #2f1a1a;
+      margin-bottom: 20px;
+    }
+
+    .start-btn {
+      background-color: white;
+      color: #d32f2f;
+      border: none;
+      padding: 10px 30px;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: 2px solid #fff;
+    }
+
+    .start-btn:hover {
+      background-color: #d32f2f;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .bottom-bar {
+      width: 80px;
+      height: 3px;
+      background: #000;
+      border-radius: 5px;
+      margin: 20px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="blood-drop"></div>
+    <h1>Bansal<br>Blood Bank</h1>
+    <p>Donate Blood, Save Life</p>
+    <button class="start-btn" onclick="startApp()">Start</button>
+    <div class="bottom-bar"></div>
+  </div>
+
+  <script>
+    function startApp() {
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
